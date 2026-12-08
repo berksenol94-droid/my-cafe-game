@@ -1,37 +1,29 @@
 # Cafe World — Kafe Simülasyonu
 
-Cafe World, tarayıcıda çalışan özgün bir kafe yönetimi oyunudur. Oyun alanı Canvas ile çizilir; kafe mimarisi ve karakterler bağımsız SVG varlıklarıdır.
+Cafe World, Canvas ve SVG varlıklarıyla çalışan özgün bir kafe yönetimi oyununun ilk oynanabilir sürümüdür.
 
 ## Başlatma
-
-Node.js 20.19+ veya 22.12+ önerilir.
-
-    npm install
-    npm run dev
-
-Codespaces kullanılıyorsa 5173 portunu tarayıcıda aç.
-
-Üretim derlemesi:
-
-    npm run build
+Node.js 20.19+ önerilir.
+```bash
+npm install
+npm run dev
+```
+Codespaces kullanıyorsan 5173 portunu tarayıcıda aç. Üretim derlemesi: `npm run build`.
 
 ## Oynanış
+1. Müşteri kafeye girip boş masaya ilerler.
+2. Müşteriye tıkla ve siparişini al.
+3. Tezgâhtaki espresso makinesine tıkla.
+4. Kahve hazır olduğunda müşteriye tekrar tıkla.
+5. Her servis 15 altın ve 10 XP kazandırır.
+6. Mağazadan 50 altına masa satın alarak kapasiteyi artır.
 
-1. Müşteri masasına ulaştığında karakterine tıkla ve siparişi al.
-2. Tezgâhın üzerindeki espresso makinesine tıkla.
-3. Kahve hazırlandığında müşteriye tekrar tıkla ve servis et.
-4. Her servis için 15 altın ve 10 XP kazan.
-5. Mağazadan 50 altına yeni masa alarak kafenin kapasitesini artır.
+Altın, XP, seviye, enerji ve masa verileri tarayıcıda otomatik saklanır.
 
-Altın, XP, seviye ve masa bilgileri tarayıcıda otomatik saklanır.
-
-## Dosyalar
-
-- src/main.ts: oyun döngüsü, müşteri ve servis mantığı
+## Yapı
+- src/main.ts: oyun döngüsü ve sipariş mantığı
 - src/style.css: arayüz ve mobil uyumluluk
 - public/assets/environment: kafe arka planı
 - public/assets/characters: barista ve müşteri çizimleri
 
-## Durum
-
-Bu, ilk oynanabilir sürümdür. Daha sonra dekor yerleştirme modu, tarif çeşitleri, çalışan yapay zekâsı, ses efektleri, animasyon geçişleri ve daha geniş seviye sistemi eklenebilir.
+Bu sürüm başlangıç oynanışını içerir. Dekor yerleştirme, çalışan yapay zekâsı, daha fazla tarif ve ses efektleri sonraki adımlardır.

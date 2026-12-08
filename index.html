@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24150f">
+  <title>Cafe World — Kafe Simülasyonu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="top-hud">
+      <div class="brand"><span class="brand-mark">☕</span><span><b>CAFE WORLD</b><small>Kendi kafenin hikâyesi</small></span></div>
+      <div class="level"><div class="level-badge" id="levelBadge">1</div><div class="level-info"><b>SEVİYE <span id="levelText">1</span></b><div class="xp"><i id="xpFill"></i></div><small id="xpText">20 / 100 XP</small></div></div>
+      <div class="resources">
+        <div class="resource"><span class="coin">₡</span><b id="coinText">80</b></div>
+        <div class="resource"><span class="gem">◆</span><b id="gemText">10</b></div>
+        <div class="resource"><span class="energy">⚡</span><b id="energyText">30/30</b></div>
+      </div>
+      <div class="top-actions"><button data-action="mail" aria-label="Mesajlar">✉</button><button data-action="settings" aria-label="Ayarlar">⚙</button></div>
+    </header>
+
+    <main class="layout">
+      <aside class="side-menu">
+        <button class="side-btn active" data-action="shop"><span>▣</span><b>Mağaza</b></button>
+        <button class="side-btn" data-action="decor"><span>♜</span><b>Dekor</b></button>
+        <button class="side-btn" data-action="machines"><span>☕</span><b>Makineler</b></button>
+        <button class="side-btn" data-action="recipes"><span>▤</span><b>Tarifler</b></button>
+        <button class="side-btn" data-action="staff"><span>♙</span><b>Çalışanlar</b></button>
+      </aside>
+      <section class="stage">
+        <canvas id="gameCanvas" width="1440" height="900" aria-label="Cafe World oyun alanı"></canvas>
+        <div class="quest"><span class="quest-icon">✓</span><span><b>GÖREV</b><strong id="questText">İlk müşterine hizmet et</strong><small id="questProgress">0 / 1</small></span><span class="gift">🎁</span></div>
+        <div class="toast" id="toast" role="status"></div>
+        <button id="playButton" class="play-button">▶ OYNA</button>
+      </section>
+      <aside class="right-info">
+        <div class="tip"><b>✦ İPUCU</b><p>Müşteriye tıkla, siparişini al. Sonra kahve makinesine tıklayarak hazırla.</p></div>
+        <small class="live"><i></i><span id="guestCount">0 müşteri içeride</span></small>
+      </aside>
+    </main>
+
+    <nav class="bottom-menu">
+      <button data-action="shop"><span>🏪</span><b>Mağaza</b></button>
+      <button data-action="decor"><span>🪑</span><b>Dekor</b></button>
+      <button data-action="machines"><span>☕</span><b>Makineler</b></button>
+      <button data-action="staff"><span>👩‍🍳</span><b>Çalışanlar</b></button>
+      <button data-action="recipes"><span>📖</span><b>Tarifler</b></button>
+      <button data-action="quests"><span>📋</span><b>Görevler</b></button>
+    </nav>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose">×</button>
+        <small>CAFE WORLD</small><h2 id="modalTitle">Mağaza</h2><p id="modalDescription"></p>
+        <div id="modalItems" class="modal-items"></div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
